@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STORYBOARD AI STUDIO</title>
+<style>
+:root{--navy:#172554;--purple:#6d4aff;--bg:#f5f6fc;--ink:#20243a;--muted:#68708a;--line:#e5e7f0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#6847d9);color:white;padding:22px max(18px,calc((100% - 1180px)/2))}
+header h1{margin:0;font-size:clamp(22px,4vw,32px)}header p{margin:5px 0 0;color:#e4e5ff}
+.wrap{max-width:1180px;margin:auto;padding:18px}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}
+nav,.panel,.scene{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #20243a08}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;background:white;color:#303653;margin:4px 0}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--purple);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#eef0ff;color:#4331a6}button.ghost{background:#f1f2f7;color:#34394e}button.danger{background:#fff0f0;color:#b42318}
+button:disabled{opacity:.5;cursor:not-allowed}.navbtn.active{background:#eeeaff;color:#5035c7}
+.panel{padding:18px;margin-bottom:16px}.page{display:none}.page.active{display:block}
+h2{margin:0 0 12px;font-size:21px}h3{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #d8dbea;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.notice{padding:12px;border-radius:10px;background:#f0edff;color:#44329a;margin:10px 0}.warning{background:#fff7e8;color:#805400}
+.scene{padding:14px;margin:12px 0}.scenehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.scenegrid{display:grid;grid-template-columns:220px 1fr;gap:14px;margin-top:12px}
+.preview{width:100%;aspect-ratio:16/9;background:#f0f1f7;border:1px dashed #c6c9d8;border-radius:10px;display:grid;place-items:center;overflow:hidden;color:#777}
+.preview img{width:100%;height:100%;object-fit:cover}.scene textarea{min-height:68px}.tag{display:inline-block;background:#f0edff;color:#4e38b6;border-radius:99px;padding:3px 9px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:13px}.grid,.grid3{grid-template-columns:1fr}.scenegrid{grid-template-columns:1fr}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:white}.wrap{padding:0}.layout{display:block}.panel,.scene{box-shadow:none;break-inside:avoid}.page{display:none!important}#page-storyboard{display:block!important}}
+</style></head>
+<body>
+<header><h1>🎬 STORYBOARD AI STUDIO</h1><p>Rancang cerita • Susun adegan • Kelola gambar & VO • Siapkan video</p></header>
+<div class="wrap"><div class="layout">
+<nav class="no-print">
+<button class="navbtn active" data-page="dashboard">🏠 Dashboard</button>
+<button class="navbtn" data-page="cerita">✍️ Generator Cerita</button>
+<button class="navbtn" data-page="karakter">🧑 Karakter</button>
+<button class="navbtn" data-page="storyboard">🖼️ Storyboard</button>
+<button class="navbtn" data-page="audio">🎙️ Voice Over</button>
+<button class="navbtn" data-page="video">🎞️ Editor Video</button>
+<button class="navbtn" data-page="proyek">💾 Proyek & Unduhan</button>
+</nav>
+<main>
+<section id="page-dashboard" class="page active">
+<div class="panel"><span class="tag">MODE GABUNGAN • TANPA API KEY</span><h2 style="margin-top:10px">Selamat datang di studio cerita!</h2>
+<p>Aplikasi lokal untuk menyusun storyboard dan menyiapkan aset produksi. Buat draf otomatis, lalu periksa dan edit setiap adegan sebelum mengunduh.</p>
+<div class="grid3"><div class="notice"><b>1. Rancang</b><br>Susun cerita dan karakter.</div><div class="notice"><b>2. Produksi</b><br>Masukkan gambar dan audio.</div><div class="notice"><b>3. Ekspor</b><br>PDF dan video untuk penyuntingan.</div></div>
+<div class="actions"><button onclick="showPage('cerita')">Mulai membuat cerita</button><button class="secondary" onclick="showPage('storyboard')">Buka storyboard</button></div></div>
+<div class="panel"><h3>Catatan penting tentang versi gratis</h3><p>Aplikasi ini tidak memakai API Key dan tidak mengirim data ke server. Pembuatan naskah dilakukan dengan templat lokal, bukan model AI online. Untuk gambar AI, VO MP3, dan animasi AI, gunakan layanan gratis eksternal lalu unggah hasilnya ke sini. Batas gratis dan ketentuan layanan dapat berubah.</p><p class="small">Proyek disimpan pada browser/perangkat yang sedang digunakan. Ekspor/cadangkan proyek sebelum membersihkan data browser atau berpindah perangkat.</p></div>
+</section>
+
+<section id="page-cerita" class="page">
+<div class="panel"><h2>Generator Cerita</h2><div class="grid">
+<div><label>Jenis cerita</label><select id="genre"><option>Cerita rakyat</option><option>Legenda daerah</option><option>Dongeng</option><option>Fabel</option><option>Cerita islami</option><option>Cerita moral</option><option>Cerita edukasi</option><option>Sejarah</option><option>Petualangan</option><option>Cerita bebas</option></select></div>
+<div><label>Judul cerita</label><input id="title" value="Petualangan di Hutan Ajaib"></div>
+<div><label>Bahasa</label><select id="lang"><option>Bahasa Indonesia</option><option>Bahasa Jawa</option><option>Bahasa Inggris</option></select></div>
+<div><label>Target penonton</label><select id="audience"><option>Anak SD</option><option>PAUD/TK</option><option>Remaja</option><option>Umum</option></select></div>
+<div><label>Jumlah adegan</label><select id="count"><option>5</option><option selected>8</option><option>10</option><option>15</option></select></div>
+<div><label>Gaya visual</label><select id="style"><option>Pixar 3D</option><option>Kartun 2D</option><option>Anime</option><option>Clay animation</option><option>Buku cerita ilustrasi</option><option>Realistis sinematik</option><option>Bebas dipilih</option></select></div>
+</div><label>Ringkasan ide / pesan cerita</label><textarea id="idea">Dua sahabat belajar bekerja sama, berani meminta maaf, dan menjaga lingkungan.</textarea>
+<div class="actions"><button onclick="generateStory()">Buat draf storyboard</button><button class="secondary" onclick="saveProject()">Simpan proyek</button></div>
+<div class="notice">Mode gabungan: draf adegan dibuat otomatis, tetapi judul, narasi, prompt visual, dan urutannya tetap dapat diedit.</div></div>
+<div class="panel"><h3>Karakter utama dan pendukung</h3><p id="characterSummary" class="muted">Belum ada karakter. Isi pada menu Karakter.</p></div>
+</section>
+
+<section id="page-karakter" class="page">
+<div class="panel"><h2>Desain Karakter</h2><p class="muted">Isi ciri-ciri tokoh. Deskripsi ini akan disisipkan ke prompt gambar tiap adegan untuk membantu konsistensi visual.</p>
+<div class="grid"><div><label>Nama karakter</label><input id="charName" value="Lila"></div><div><label>Peran</label><select id="charRole"><option>Tokoh utama</option><option>Sahabat</option><option>Orang tua</option><option>Guru</option><option>Tokoh pendukung</option><option>Antagonis</option></select></div>
+<div><label>Usia / bentuk tokoh</label><input id="charAge" value="Anak perempuan usia 10 tahun"></div><div><label>Pakaian</label><input id="charClothes" value="Kemeja kuning, rok biru, sepatu putih"></div>
+<div><label>Rambut / ciri wajah</label><input id="charFace" value="Rambut hitam sebahu, mata besar, senyum ramah"></div><div><label>Warna / aksesori</label><input id="charExtra" value="Tas merah kecil"></div></div>
+<label>Karakter pendukung (opsional)</label><textarea id="supportChars" placeholder="Contoh: Bimo, anak laki-laki usia 10 tahun, kaus hijau dan celana cokelat."></textarea>
+<div class="actions"><button onclick="updateCharacter()">Simpan karakter</button></div></div>
+</section>
+
+<section id="page-storyboard" class="page">
+<div class="panel"><h2>Storyboard & Prompt Gambar</h2><p class="muted">Unggah gambar hasil generator AI eksternal pada setiap adegan. Prompt dapat disalin untuk digunakan di layanan gambar pilihan.</p>
+<div class="actions no-print"><button onclick="addScene()">＋ Tambah scene</button><button class="secondary" onclick="generateStory()">Buat ulang draf</button><button class="secondary" onclick="window.print()">Cetak / Simpan PDF</button></div>
+<div id="sceneList"><p class="muted">Belum ada adegan. Buka Generator Cerita dan pilih “Buat draf storyboard”.</p></div></div>
+</section>
+
+<section id="page-audio" class="page">
+<div class="panel"><h2>Voice Over Studio</h2><p>Gunakan fitur suara perangkat untuk pratinjau narasi, atau buat MP3 melalui layanan text-to-speech eksternal lalu unggah file audionya ke scene terkait.</p>
+<div class="notice warning">Suara bawaan browser hanya untuk pratinjau dan tidak otomatis menjadi MP3. Untuk memperoleh file MP3, gunakan TTS eksternal dan unggah hasil unduhannya di sini.</div>
+<div class="grid"><div><label>Bahasa pratinjau</label><select id="ttsLang"><option value="id-ID">Indonesia</option><option value="jv-ID">Jawa (jika tersedia di perangkat)</option><option value="en-US">Inggris</option></select></div><div><label>Kecepatan</label><input id="ttsRate" type="number" min=".6" max="1.5" step=".1" value="1"></div></div>
+<div id="audioList"></div></div>
+</section>
+
+<section id="page-video" class="page">
+<div class="panel"><h2>Editor Video Sederhana</h2><p>Susun gambar dan audio per scene. Pratinjau dapat diputar sebagai slideshow. Ekspor video browser biasanya menghasilkan WebM; untuk MP4, konversikan hasilnya melalui CapCut atau editor video lain.</p>
+<div class="grid"><div><label>Rasio video</label><select id="ratio"><option value="16/9">16:9 Landscape</option><option value="9/16">9:16 Portrait</option><option value="1/1">1:1 Square</option></select></div><div><label>Durasi per gambar (detik)</label><input id="slideDuration" type="number" min="2" max="20" value="5"></div></div>
+<div class="actions"><button onclick="previewSlideshow()">▶ Pratinjau slideshow</button><button class="secondary" onclick="stopSlideshow()">■ Hentikan</button><button onclick="exportWebM()">Ekspor video WebM</button></div>
+<canvas id="videoCanvas" width="1280" height="720" style="width:100%;margin-top:14px;border-radius:12px;background:#151525"></canvas>
+<div id="videoStatus" class="small">Siapkan gambar terlebih dahulu. Ekspor WebM memerlukan browser yang mendukung MediaRecorder.</div>
+<div class="notice warning">MP4 langsung tidak dijamin didukung browser. Cara gratis: ekspor WebM dari sini, buka di CapCut, lalu ekspor sebagai MP4 jika opsi tersedia pada perangkat/akun Anda.</div>
+</div></section>
+
+<section id="page-proyek" class="page">
+<div class="panel"><h2>Proyek & Unduhan</h2><div class="actions"><button onclick="saveProject()">Simpan di perangkat ini</button><button class="secondary" onclick="loadProject()">Muat proyek tersimpan</button><button class="secondary" onclick="downloadProject()">Unduh data proyek JSON</button><button class="danger" onclick="clearProject()">Hapus proyek lokal</button></div>
+<hr><h3>Ekspor yang tersedia</h3><ul><li><b>Gambar setiap scene:</b> unggah gambar per scene, lalu klik Unduh gambar.</li><li><b>VO MP3:</b> unggah MP3 per scene dari layanan TTS.</li><li><b>Storyboard PDF:</b> gunakan tombol Cetak / Simpan PDF dan pilih “Save as PDF”.</li><li><b>Video:</b> ekspor WebM, kemudian konversi ke MP4 melalui CapCut.</li></ul>
+<p class="small">Data proyek JSON menyimpan teks dan pengaturan, bukan file gambar/audio. Simpan file media asli di perangkat Anda.</p></div>
+<div class="panel"><h3>Layanan eksternal untuk melengkapi aset</h3>
+<p>Gambar: <a href="https://gemini.google.com/" target="_blank">Gemini</a> atau <a href="https://www.bing.com/images/create" target="_blank">Bing Image Creator</a>.</p>
+<p>Voice over: <a href="https://freetts.org/" target="_blank">FreeTTS</a> atau <a href="https://speechma.com/" target="_blank">Speechma</a>.</p>
+<p>Editor MP4: <a href="https://www.capcut.com/" target="_blank">CapCut</a>.</p></div></section>
+</main></div></div><footer>STORYBOARD AI STUDIO • Versi dasar lokal tanpa API Key • Simpan cadangan proyek secara berkala</footer>
+<script>
+let scenes=[];let timer=null;let current=0;let raf=null;
+const $=id=>document.getElementById(id);
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='audio')renderAudio();if(p==='storyboard')renderScenes();if(p==='karakter')updateCharacterSummary();window.scrollTo(0,0)}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function characterText(){let n=$('charName').value.trim(),a=$('charAge').value.trim(),c=$('charClothes').value.trim(),f=$('charFace').value.trim(),e=$('charExtra').value.trim();return `${n}, ${a}, mengenakan ${c}, ${f}, ${e}.`;}
+function updateCharacter(){updateCharacterSummary();alert('Deskripsi karakter disimpan untuk prompt scene.');}
+function updateCharacterSummary(){$('characterSummary').textContent=characterText()+( $('supportChars').value.trim()?' Tokoh pendukung: '+$('supportChars').value.trim():'');}
+function generateStory(){
+let n=+$('count').value,title=$('title').value.trim()||'Cerita Baru',genre=$('genre').value,idea=$('idea').value.trim(),style=$('style').value,lang=$('lang').value;
+let stages=['Pengenalan suasana dan tokoh','Muncul masalah atau tantangan','Tokoh mulai mencari jalan keluar','Tokoh bertemu teman atau penolong','Usaha pertama menghadapi masalah','Tantangan semakin besar','Tokoh menemukan solusi','Masalah berhasil diselesaikan','Tokoh belajar dari pengalaman','Penutup dan pesan cerita','Perjalanan berlanjut','Momen kebersamaan','Konflik kecil berikutnya','Tokoh membantu orang lain','Akhir yang membahagiakan'];
+scenes=Array.from({length:n},(_,i)=>({id:Date.now()+i,title:`Scene ${i+1} – ${stages[i]||'Adegan lanjutan'}`,visual:`Ilustrasi ${genre.toLowerCase()} untuk "${title}". ${stages[i]||'Adegan lanjutan'}. ${idea}. Gaya ${style}. Karakter konsisten: ${characterText()} Komposisi sinematik, ekspresi jelas, pencahayaan menarik, tanpa teks atau watermark.`,narration:`${i===0?'Pada suatu hari, ':''}${stages[i]||'Cerita berlanjut'}. ${idea}`,motion:'Kamera bergerak perlahan, cinematic pan dan zoom lembut.',duration:5,image:null,imageUrl:null,audio:null,audioUrl:null}));
+renderScenes();showPage('storyboard');
+}
+function addScene(){scenes.push({id:Date.now(),title:`Scene ${scenes.length+1} – Adegan baru`,visual:'Tuliskan deskripsi visual dan karakter yang terlihat.',narration:'Tuliskan narasi untuk adegan ini.',motion:'Slow zoom in',duration:5,image:null,imageUrl:null,audio:null,audioUrl:null});renderScenes();}
+function renderScenes(){
+let el=$('sceneList');if(!scenes.length){el.innerHTML='<p class="muted">Belum ada adegan.</p>';return}
+el.innerHTML=scenes.map((s,i)=>`<div class="scene"><div class="scenehead"><h3>${i+1}. Scene</h3><span class="tag">${s.duration||5} detik</span></div><div class="scenegrid"><div><div class="preview" id="preview-${i}">${s.imageUrl?`<img src="${s.imageUrl}">`:'Belum ada gambar'}</div><label class="no-print">Unggah gambar scene</label><input class="no-print" type="file" accept="image/*" onchange="uploadImage(${i},this.files[0])"><div class="actions no-print"><button class="secondary" onclick="downloadImage(${i})" ${s.imageUrl?'':'disabled'}>Unduh gambar</button></div></div><div><label>Judul</label><input value="${esc(s.title)}" onchange="scenes[${i}].title=this.value"><label>Prompt gambar</label><textarea onchange="scenes[${i}].visual=this.value">${esc(s.visual)}</textarea><div class="actions no-print"><button class="secondary" onclick="copyText(scenes[${i}].visual)">Salin prompt</button><button class="secondary" onclick="openImageTool()">Buka AI gambar</button></div><label>Narasi VO</label><textarea onchange="scenes[${i}].narration=this.value">${esc(s.narration)}</textarea><label>Gerakan kamera / catatan</label><input value="${esc(s.motion)}" onchange="scenes[${i}].motion=this.value"><label>Durasi (detik)</label><input type="number" min="1" max="60" value="${s.duration}" onchange="scenes[${i}].duration=+this.value"><div class="actions no-print"><button class="secondary" onclick="moveScene(${i},-1)" ${i===0?'disabled':''}>↑ Naik</button><button class="secondary" onclick="moveScene(${i},1)" ${i===scenes.length-1?'disabled':''}>↓ Turun</button><button class="danger" onclick="deleteScene(${i})">Hapus</button></div></div></div></div>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uploadImage(i,file){if(!file)return;let r=new FileReader();r.onload=()=>{scenes[i].imageUrl=r.result;scenes[i].imageName=file.name;renderScenes()};r.readAsDataURL(file)}
+function downloadImage(i){let s=scenes[i];if(!s.imageUrl)return;let a=document.createElement('a');a.href=s.imageUrl;a.download=s.imageName||`scene-${i+1}.png`;a.click()}
+function moveScene(i,d){let j=i+d;if(j<0||j>=scenes.length)return;[scenes[i],scenes[j]]=[scenes[j],scenes[i]];renderScenes()}
+function deleteScene(i){if(confirm('Hapus scene ini?')){scenes.splice(i,1);renderScenes()}}
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>alert('Prompt disalin.')).catch(()=>alert(t))}
+function openImageTool(){window.open('https://gemini.google.com/','_blank')}
+function renderAudio(){let el=$('audioList');if(!scenes.length){el.innerHTML='<p class="muted">Buat storyboard terlebih dahulu.</p>';return}
+el.innerHTML=scenes.map((s,i)=>`<div class="scene"><h3>Scene ${i+1}: ${esc(s.title)}</h3><p>${esc(s.narration)}</p><div class="actions"><button class="secondary" onclick="speakScene(${i})">▶ Pratinjau suara</button><button class="ghost" onclick="speechSynthesis.cancel()">Stop suara</button></div><label>Unggah VO MP3 / audio</label><input type="file" accept="audio/*" onchange="uploadAudio(${i},this.files[0])">${s.audioUrl?`<audio controls src="${s.audioUrl}" style="width:100%;margin-top:8px"></audio><div class="actions"><button class="secondary" onclick="downloadAudio(${i})">Unduh audio</button></div>`:'<p class="small">Belum ada audio yang diunggah.</p>'}</div>`).join('')}
+function speakScene(i){if(!('speechSynthesis'in window)){alert('Browser tidak mendukung pratinjau suara.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(scenes[i].narration);u.lang=$('ttsLang').value;u.rate=+$('ttsRate').value||1;speechSynthesis.speak(u)}
+function uploadAudio(i,file){if(!file)return;let r=new FileReader();r.onload=()=>{scenes[i].audioUrl=r.result;scenes[i].audioName=file.name;renderAudio()};r.readAsDataURL(file)}
+function downloadAudio(i){let s=scenes[i];if(!s.audioUrl)return;let a=document.createElement('a');a.href=s.audioUrl;a.download=s.audioName||`vo-scene-${i+1}.mp3`;a.click()}
+function saveProject(){let data=projectData();try{localStorage.setItem('storyboardStudioProject',JSON.stringify(data));alert('Proyek disimpan di browser ini. Untuk cadangan, unduh JSON.')}catch(e){alert('Penyimpanan penuh. Unduh JSON dan simpan file media secara terpisah.')} }
+function projectData(){return {title:$('title').value,genre:$('genre').value,lang:$('lang').value,idea:$('idea').value,count:$('count').value,style:$('style').value,character:{name:$('charName').value,role:$('charRole').value,age:$('charAge').value,clothes:$('charClothes').value,face:$('charFace').value,extra:$('charExtra').value,support:$('supportChars').value},scenes:scenes.map(s=>({...s,imageUrl:null,audioUrl:null}))}}
+function downloadProject(){let blob=new Blob([JSON.stringify(projectData(),null,2)],{type:'application/json'});downloadBlob(blob,'storyboard-project.json')}
+function loadProject(){let raw=localStorage.getItem('storyboardStudioProject');if(!raw){alert('Belum ada proyek tersimpan.');return}let d=JSON.parse(raw);$('title').value=d.title||'';$('genre').value=d.genre||'Cerita bebas';$('lang').value=d.lang||'Bahasa Indonesia';$('idea').value=d.idea||'';$('count').value=d.count||8;$('style').value=d.style||'Bebas dipilih';Object.entries(d.character||{}).forEach(([k,v])=>{let map={name:'charName',role:'charRole',age:'charAge',clothes:'charClothes',face:'charFace',extra:'charExtra',support:'supportChars'};if(map[k])$(map[k]).value=v});scenes=(d.scenes||[]).map(s=>({...s,imageUrl:null,audioUrl:null}));renderScenes();alert('Proyek dimuat. File gambar dan audio perlu diunggah kembali.')}
+function clearProject(){if(confirm('Hapus data proyek tersimpan dari browser ini?')){localStorage.removeItem('storyboardStudioProject');scenes=[];renderScenes();alert('Data proyek lokal dihapus.')}}
+function downloadBlob(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function stopSlideshow(){if(timer)clearInterval(timer);timer=null;if(raf)cancelAnimationFrame(raf);$('videoStatus').textContent='Pratinjau dihentikan.'}
+function drawScene(i){let c=$('videoCanvas'),ctx=c.getContext('2d'),s=scenes[i];ctx.fillStyle='#17172b';ctx.fillRect(0,0,c.width,c.height);if(s&&s.imageUrl){let img=new Image();img.onload=()=>{let scale=Math.max(c.width/img.width,c.height/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,c.height-125,c.width,125);ctx.fillStyle='white';ctx.font='bold 36px Arial';ctx.fillText(s.title.slice(0,50),45,c.height-75);ctx.font='24px Arial';ctx.fillText(s.narration.slice(0,85),45,c.height-35)};img.src=s.imageUrl}else{ctx.fillStyle='white';ctx.font='32px Arial';ctx.fillText(s?s.title:'Storyboard preview',40,90);ctx.font='22px Arial';ctx.fillText(s?s.narration.slice(0,90):'Unggah gambar pada scene untuk pratinjau.',40,145)}}
+function setCanvasRatio(){let ratio=$('ratio').value.split('/').map(Number),c=$('videoCanvas');if(ratio[0]>ratio[1]){c.width=1280;c.height=Math.round(1280*ratio[1]/ratio[0])}else{c.height=900;c.width=Math.round(900*ratio[0]/ratio[1])}}
+function previewSlideshow(){if(!scenes.length){alert('Buat storyboard terlebih dahulu.');return}stopSlideshow();setCanvasRatio();current=0;drawScene(current);timer=setInterval(()=>{current=(current+1)%scenes.length;drawScene(current)},Math.max(2,+$('slideDuration').value||5)*1000);$('videoStatus').textContent='Pratinjau berjalan. Audio VO belum otomatis disinkronkan.'}
+async function exportWebM(){if(!scenes.length){alert('Buat storyboard terlebih dahulu.');return}let c=$('videoCanvas');setCanvasRatio();drawScene(0);if(!window.MediaRecorder||!c.captureStream){alert('Browser ini tidak mendukung ekspor video. Gunakan slideshow di CapCut.');return}let stream=c.captureStream(30),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){alert('Format WebM tidak didukung browser ini.');return}let rec=new MediaRecorder(stream,{mimeType:mime}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{downloadBlob(new Blob(chunks,{type:mime}),'storyboard-video.webm');stream.getTracks().forEach(t=>t.stop());$('videoStatus').textContent='Video WebM selesai diunduh. Konversikan ke MP4 melalui CapCut.'};rec.start();$('videoStatus').textContent='Merekam slideshow…';let i=0,d=Math.max(2,+$('slideDuration').value||5)*1000;drawScene(0);let t=setInterval(()=>{i++;if(i>=scenes.length){clearInterval(t);rec.stop();return}drawScene(i)},d)}
+// initial scene draft
+</script></body></html>
